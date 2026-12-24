@@ -6018,6 +6018,7 @@ $(document).on(":passagedisplay", (event) => {
         { key: "D", badge: "PDD", name: "Palabra del Día", destination: "CastleEntrance" },
         { key: "E", badge: "PDE", name: "Posibilidad de Escapar", destination: "PDE" },
         { key: "H", badge: "PDH", name: "Pasadizo de Hipervínculos", destination: "PasadizoHipervinculos" },
+        { key: "I", badge: "PDI", name: "Puerta de la Intriga", destination: "PDI" },
         { key: "K", badge: "PDK", name: "Palacio del Karaoke", destination: "PDK" },
         { key: "L", badge: "PDL", name: "Pila de Letras", destination: "PilaDeLetras" },
         { key: "M", badge: "PDM", name: "Palabras de Maestría", destination: "PDMRoom" },
@@ -7279,6 +7280,7 @@ $(document).on(":passagedisplay", (event) => {
       &lt;span&gt;&lt;kbd&gt;D&lt;/kbd&gt; &lt;span id=&quot;shortcut-D&quot;&gt;Palabra del Día&lt;/span&gt;&lt;/span&gt;
       &lt;span hidden&gt;&lt;kbd&gt;E&lt;/kbd&gt; &lt;span id=&quot;shortcut-E&quot;&gt;Posibilidad de Escapar&lt;/span&gt;&lt;/span&gt;
       &lt;span hidden&gt;&lt;kbd&gt;H&lt;/kbd&gt; &lt;span id=&quot;shortcut-H&quot;&gt;Pasadizo de Hipervínculos&lt;/span&gt;&lt;/span&gt;
+      &lt;span hidden&gt;&lt;kbd&gt;I&lt;/kbd&gt; &lt;span id=&quot;shortcut-I&quot;&gt;Puerta de la Intriga&lt;/span&gt;&lt;/span&gt;
       &lt;span hidden&gt;&lt;kbd&gt;K&lt;/kbd&gt; &lt;span id=&quot;shortcut-K&quot;&gt;Palacio del Karaoke&lt;/span&gt;&lt;/span&gt;
       &lt;span&gt;&lt;kbd&gt;L&lt;/kbd&gt; &lt;span id=&quot;shortcut-L&quot;&gt;Pila de Letras&lt;/span&gt;&lt;/span&gt;
       &lt;span hidden&gt;&lt;kbd&gt;M&lt;/kbd&gt; &lt;span id=&quot;shortcut-M&quot;&gt;Palabras de Maestría&lt;/span&gt;&lt;/span&gt;
@@ -10313,7 +10315,12 @@ resultBox.text(&quot;Has llegado al Prompt &quot; + nextPrompt);
     &lt;/div&gt;
 &lt;/section&gt;
 &lt;&lt;castleDoorReturn&gt;&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="33" name="PDK" tags="" position="350,475" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="33" name="PDI" tags="" position="350,475" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;castleDoorTitle &quot;Puerta de la Intriga&quot;&gt;&gt;
+&lt;&lt;castleDoorReturn&gt;&gt;
+&lt;iframe title=&quot;Misterios del Castellano&quot; src=&quot;misterios/index.html&quot; style=&quot;display:block;width:100%;height:80vh;height:80dvh;border:0;border-radius:12px;background:#f6f2e8&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;misterios/index.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Abrir en pantalla completa ↗&lt;/a&gt;&lt;/p&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="34" name="PDK" tags="" position="475,475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;castleDoorTitle &quot;Palacio del Karaoke&quot;&gt;&gt;
 &lt;div class=&quot;pdk-room&quot;&gt;
     &lt;header class=&quot;pdk-banner&quot;&gt;
@@ -10349,7 +10356,7 @@ resultBox.text(&quot;Has llegado al Prompt &quot; + nextPrompt);
     &lt;/div&gt;
 &lt;/div&gt;
 &lt;&lt;castleDoorReturn&gt;&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="34" name="PDMRoom" tags="" position="475,475" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="35" name="PDMRoom" tags="" position="600,475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;castleDoorTitle &quot;Palabras de Maestría&quot;&gt;&gt;
 &lt;p&gt;Modo invitado. Las palabras que marques como desconocidas se guardan en este navegador.&lt;/p&gt;
 &lt;section aria-labelledby=&quot;pdm-current-chapter&quot;&gt;
@@ -10361,7 +10368,7 @@ resultBox.text(&quot;Has llegado al Prompt &quot; + nextPrompt);
     &lt;&lt;button &quot;Diario de Maestría&quot; &quot;PDMDiary&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/section&gt;
 &lt;&lt;castleDoorReturn&gt;&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="35" name="PDMChapter" tags="" position="600,475" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="36" name="PDMChapter" tags="" position="725,475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;castleDoorTitle &quot;El misterio del archivo&quot;&gt;&gt;
 &lt;article id=&quot;pdm-chapter&quot;&gt;
     &lt;p&gt;Selecciona una palabra subrayada para ver su significado y marcarla como desconocida.&lt;/p&gt;
@@ -10373,7 +10380,7 @@ resultBox.text(&quot;Has llegado al Prompt &quot; + nextPrompt);
 &lt;/article&gt;
 &lt;&lt;button &quot;Diario de Maestría&quot; &quot;PDMDiary&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;div class=&quot;castle-return castle-door-footer&quot;&gt;[[← Volver a Palabras de Maestría-&gt;PDMRoom]]&lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="36" name="PDMReview" tags="" position="725,475" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="37" name="PDMReview" tags="" position="850,475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;castleDoorTitle &quot;Reconocimiento de palabras&quot;&gt;&gt;
 &lt;section id=&quot;pdm-review&quot;&gt;
     &lt;p&gt;Elige el significado de cada palabra. Las palabras de tu diario tienen prioridad.&lt;/p&gt;
@@ -10389,7 +10396,7 @@ resultBox.text(&quot;Has llegado al Prompt &quot; + nextPrompt);
 &lt;/section&gt;
 &lt;&lt;button &quot;Diario de Maestría&quot; &quot;PDMDiary&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;div class=&quot;castle-return castle-door-footer&quot;&gt;[[← Volver a Palabras de Maestría-&gt;PDMRoom]]&lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="37" name="PDMGenerated" tags="" position="850,475" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="38" name="PDMGenerated" tags="" position="975,475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;castleDoorTitle &quot;Capítulo de Maestría&quot;&gt;&gt;
 &lt;section id=&quot;pdm-generated&quot;&gt;
     &lt;p&gt;Genera un misterio breve con palabras de práctica. Solo se envían las palabras seleccionadas.&lt;/p&gt;
@@ -10400,7 +10407,7 @@ resultBox.text(&quot;Has llegado al Prompt &quot; + nextPrompt);
 &lt;&lt;button &quot;Leer capítulo de ejemplo&quot; &quot;PDMChapter&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;button &quot;Diario de Maestría&quot; &quot;PDMDiary&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;div class=&quot;castle-return castle-door-footer&quot;&gt;[[← Volver a Palabras de Maestría-&gt;PDMRoom]]&lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="38" name="PDMDiary" tags="" position="975,475" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="39" name="PDMDiary" tags="" position="1100,475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;h1 class=&quot;castle-door-title&quot;&gt;Diario de Maestría&lt;/h1&gt;
 &lt;section id=&quot;pdm-diary&quot; aria-labelledby=&quot;pdm-unknown-title&quot;&gt;
     &lt;h2 id=&quot;pdm-unknown-title&quot;&gt;Palabras desconocidas&lt;/h2&gt;
@@ -10408,7 +10415,7 @@ resultBox.text(&quot;Has llegado al Prompt &quot; + nextPrompt);
     &lt;ul&gt;&lt;/ul&gt;
 &lt;/section&gt;
 &lt;div class=&quot;castle-return castle-door-footer&quot;&gt;[[← Volver a Palabras de Maestría-&gt;PDMRoom]]&lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="39" name="PDP" tags="" position="1100,475" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="40" name="PDP" tags="" position="1225,475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;castleDoorTitle &quot;Puentes de Principiante&quot;&gt;&gt;
 &lt;section class=&quot;pdp-room&quot; aria-label=&quot;Puentes de Principiante&quot;&gt;
     &lt;p class=&quot;pdp-status&quot; role=&quot;status&quot;&gt;Cargando las islas…&lt;/p&gt;
@@ -10459,11 +10466,11 @@ resultBox.text(&quot;Has llegado al Prompt &quot; + nextPrompt);
     &lt;/div&gt;
 &lt;/section&gt;
 &lt;&lt;castleDoorReturn&gt;&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="40" name="PDR" tags="" position="1225,475" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="41" name="PDR" tags="" position="100,600" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;castleDoorTitle &quot;Puerta de los Roles&quot;&gt;&gt;
 &lt;&lt;pdr&gt;&gt;
 &lt;&lt;castleDoorReturn&gt;&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="41" name="PDX" tags="" position="100,600" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="42" name="PDX" tags="" position="225,600" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;castleDoorTitle &quot;¿Puedes Descubrir la X?&quot;&gt;&gt;
 &lt;section class=&quot;pdx-room&quot; aria-label=&quot;Laberinto de la X&quot;&gt;
     &lt;p&gt;Busca tres poemas y sigue sus versos hasta la X. Cada vez que avances darás un paso.&lt;/p&gt;

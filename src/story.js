@@ -519,6 +519,7 @@ $(document).on(":passagedisplay", (event) => {
         { key: "D", badge: "PDD", name: "Palabra del Día", destination: "CastleEntrance" },
         { key: "E", badge: "PDE", name: "Posibilidad de Escapar", destination: "PDE" },
         { key: "H", badge: "PDH", name: "Pasadizo de Hipervínculos", destination: "PasadizoHipervinculos" },
+        { key: "I", badge: "PDI", name: "Puerta de la Intriga", destination: "PDI" },
         { key: "K", badge: "PDK", name: "Palacio del Karaoke", destination: "PDK" },
         { key: "L", badge: "PDL", name: "Pila de Letras", destination: "PilaDeLetras" },
         { key: "M", badge: "PDM", name: "Palabras de Maestría", destination: "PDMRoom" },

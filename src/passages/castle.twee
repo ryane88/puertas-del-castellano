@@ -171,6 +171,7 @@ Puertas del Castellano - Palabras V2
       <span><kbd>D</kbd> <span id="shortcut-D">Palabra del Día</span></span>
       <span hidden><kbd>E</kbd> <span id="shortcut-E">Posibilidad de Escapar</span></span>
       <span hidden><kbd>H</kbd> <span id="shortcut-H">Pasadizo de Hipervínculos</span></span>
+      <span hidden><kbd>I</kbd> <span id="shortcut-I">Puerta de la Intriga</span></span>
       <span hidden><kbd>K</kbd> <span id="shortcut-K">Palacio del Karaoke</span></span>
       <span><kbd>L</kbd> <span id="shortcut-L">Pila de Letras</span></span>
       <span hidden><kbd>M</kbd> <span id="shortcut-M">Palabras de Maestría</span></span>

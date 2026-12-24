@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Misterios del Castellano</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f2e8;
+      color: #182e39;
+      font:
+        16px/1.4 system-ui,
+        sans-serif;
+      --ink: #172f39;
+      --green: #116457;
+      --line: #d9d4c5;
+      --gold: #f3bf5c;
+    }
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button {
+      border: 0;
+      background: none;
+      padding: 0;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.46;
+    }
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #b26510;
+      outline-offset: 2px;
+    }
+    header {
+      background: var(--ink);
+      color: #fffaef;
+    }
+    header > div,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header > div,
+    main {
+      width: min(1060px, 93%);
+      margin: auto;
+    }
+    header > div {
+      min-height: 74px;
+    }
+    #brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font:
+        bold 23px Georgia,
+        serif;
+      letter-spacing: -0.6px;
+    }
+    #brand svg {
+      width: 42px;
+      flex: none;
+    }
+    #brand em {
+      color: #f4c36e;
+      font-weight: normal;
+    }
+    #english {
+      font-size: 13px;
+      border: 1px solid #708485;
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-weight: 650;
+    }
+    #english[aria-pressed="true"] {
+      background: #e3b65a;
+      color: #172f39;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin: 24px 0;
+    }
+    .hero > div {
+      flex: 1;
+    }
+    .key {
+      width: 162px;
+    }
+    .eyebrow,
+    .tag {
+      font:
+        bold 12px ui-monospace,
+        monospace;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #996026;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font:
+        700 clamp(36px, 5vw, 56px)/1.1 Georgia,
+        serif;
+      letter-spacing: -2px;
+      margin: 7px 0 10px;
+    }
+    .hero p {
+      max-width: 755px;
+      font-size: 17px;
+    }
+    h2 {
+      font:
+        700 24px Georgia,
+        serif;
+      letter-spacing: -0.6px;
+    }
+    main {
+      padding-bottom: 32px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.07fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .panel {
+      background: #fffcf5;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      padding: 20px;
+      box-shadow: 0 4px 0 #1b302f07;
+    }
+    .tool {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      font-weight: 650;
+      font-size: 13px;
+      padding: 6px;
+    }
+    .tool span {
+      font-size: 20px;
+      line-height: 17px;
+    }
+    .tools {
+      display: flex;
+      gap: 5px;
+    }
+    #map {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      aspect-ratio: 1;
+      border: 4px solid var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 14px 0 12px;
+      isolation: isolate;
+      background: var(--ink);
+    }
+    .cell {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      min-height: 0;
+      background: var(--bg);
+      border: 0;
+      box-shadow: inset 0 0 0 0.65px #233f452e;
+    }
+    .cell:before {
+      position: absolute;
+      content: "";
+      inset: 7%;
+      border: 2px dashed transparent;
+      border-radius: 9px;
+    }
+    .cell[data-room="0"] {
+      --bg: #f9dfac;
+    }
+    .cell[data-room="1"] {
+      --bg: #a9daca;
+    }
+    .cell[data-room="2"] {
+      --bg: #bcd7e7;
+    }
+    .cell[data-room="3"] {
+      --bg: #e3d6ed;
+    }
+
+    .cell.blocked {
+      background:
+        linear-gradient(
+          45deg,
+          transparent 49%,
+          #1b31351c 49% 51%,
+          transparent 51%
+        ),
+        linear-gradient(
+          -45deg,
+          transparent 49%,
+          #1b31351c 49% 51%,
+          transparent 51%
+        ),
+        var(--bg);
+      background-size: 22px 22px;
+    }
+    .cell.open:hover:before,
+    .cell.over:before {
+      background: #ffffff80;
+      border-color: #146558;
+    }
+    .cell.over:before {
+      background: #fff9be;
+    }
+    .room {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      font-size: clamp(9px, 1.1vw, 12px);
+      letter-spacing: 1px;
+      font-weight: 800;
+      text-transform: uppercase;
+      top: 1%;
+      text-align: center;
+      color: #243842;
+    }
+    .cell svg {
+      width: 69%;
+      max-height: 90%;
+      position: absolute;
+      pointer-events: none;
+    }
+    .cell.top svg {
+      transform: translateY(12%);
+      width: 61%;
+    }
+    .cell .portrait {
+      width: 74%;
+      border-radius: 50%;
+      filter: drop-shadow(0 3px 1px #091c3020);
+    }
+    .cell .name {
+      font-weight: 750;
+      position: absolute;
+      bottom: 2%;
+      font-size: 12px;
+      background: #fffdf6;
+      padding: 0 7px;
+      border-radius: 10px;
+    }
+    .cell.picked:before {
+      border-color: var(--green);
+    }
+    .small {
+      font-size: 13px;
+      color: #526365;
+    }
+    .tips {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    .count {
+      background: #ebeee7;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font:
+        700 14px ui-monospace,
+        monospace;
+    }
+    .clues {
+      display: grid;
+      gap: 9px;
+      margin: 14px 0;
+    }
+    .person {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+      background: #fffefa;
+      width: 100%;
+      position: relative;
+      user-select: none;
+    }
+    .person:hover {
+      border-color: #7e9c8e;
+    }
+    .person[aria-pressed="true"] {
+      box-shadow: inset 0 0 0 1px var(--green);
+      border-color: var(--green);
+      background: #edf6ef;
+    }
+    .person b {
+      display: block;
+      font-size: 16px;
+    }
+    .person .text {
+      font-size: 15px;
+      flex: 1;
+    }
+    .person .portrait {
+      width: 55px;
+      flex-shrink: 0;
+      touch-action: none;
+      cursor: grab;
+    }
+    .person .mark {
+      color: #66817b;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .person.used .mark {
+      color: #127059;
+    }
+    .en {
+      font-size: 0.9em;
+      font-style: italic;
+      color: #506971;
+      display: block;
+      margin-top: 3px;
+    }
+    body:not(.bilingual) .en {
+      display: none;
+    }
+    #status {
+      font-size: 14px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #f2eddf;
+      min-height: 59px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    #status.error {
+      background: #ffe1d4;
+      color: #922c20;
+    }
+    .primary {
+      border-radius: 10px;
+      padding: 12px 16px;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+    }
+    .primary:hover {
+      background: #0b5045;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 13px;
+    }
+    .actions button {
+      flex: 1;
+    }
+    .secondary {
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1px solid #98aaa4;
+      background: #fffcf5;
+      padding: 10px;
+    }
+    .actions button:first-child {
+      flex: 0.65;
+    }
+    .ghost {
+      pointer-events: none;
+      position: fixed;
+      z-index: 20;
+      transform: translate(-50%, -60%);
+      width: 66px;
+      filter: drop-shadow(0 4px 8px #0004);
+    }
+    .ghost svg {
+      display: block;
+    }
+    dialog {
+      border: 1px solid var(--line);
+      background: #fffcf5;
+      color: var(--ink);
+      width: min(440px, 93%);
+      text-align: center;
+      padding: 26px;
+      border-radius: 18px;
+    }
+    dialog::backdrop {
+      background: #132c38aa;
+    }
+    dialog h2 {
+      font-size: 31px;
+      margin: 10px 0;
+    }
+    dialog p {
+      margin: 12px 0;
+    }
+    .suspects {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 20px 0;
+    }
+    .suspects button {
+      flex: 1;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .suspects svg {
+      display: block;
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    .suspects button:hover {
+      color: #b05e23;
+      transform: translateY(-2px);
+    }
+    dialog .key {
+      width: 113px;
+    }
+    .rules {
+      font-size: 14px;
+      margin: 12px 0 0;
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--green);
+    }
+    details p {
+      margin-top: 8px;
+    }
+    .tag {
+      font-size: 11px;
+    }
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+      main,
+      header > div {
+        max-width: 540px;
+      }
+      .hero .key {
+        display: none;
+      }
+      .panel {
+        padding: 14px;
+      }
+      .hero {
+        margin: 17px 0;
+      }
+      .hero p {
+        font-size: 15px;
+      }
+      #brand {
+        font-size: 18px;
+        gap: 7px;
+      }
+      #brand svg {
+        width: 30px;
+      }
+      header > div {
+        min-height: 60px;
+      }
+      #english {
+        font-size: 12px;
+        padding: 7px 9px;
+      }
+      .room {
+        font-size: 10px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      .person .portrait {
+        width: 46px;
+      }
+      .cell .name {
+        font-size: 10px;
+      }
+      .person {
+        gap: 10px;
+        padding: 7px 10px;
+      }
+      .person .text {
+        font-size: 14px;
+      }
+      .person b {
+        font-size: 15px;
+      }
+      #map {
+        margin: 10px 0;
+      }
+      .tool {
+        font-size: 12px;
+        padding: 5px 3px;
+      }
+      #selected {
+        display: block;
+        position: sticky;
+        top: 4px;
+        z-index: 4;
+        background: #17373b;
+        color: white;
+        font-size: 14px;
+        padding: 9px;
+        border-radius: 9px;
+        margin-top: 8px;
+      }
+      #selected:empty {
+        display: none;
+      }
+    }
+    @media (min-width: 851px) {
+      #selected {
+        display: none;
+      }
+    }
+    @media (max-width: 410px) {
+      #brand em {
+        display: block;
+        font-size: 15px;
+      }
+      .cell.top svg {
+        width: 58%;
+      }
+      .tools {
+        gap: 3px;
+      }
+      .panel {
+        padding: 11px;
+      }
+      .room {
+        font-size: 9px;
+      }
+      .cell .name {
+        font-size: 9px;
+      }
+      .tool {
+        font-size: 11px;
+      }
+    }
+    .cell.prop svg {
+      width: 56%;
+      transform: translateY(-13%);
+    }
+    .cell.top.prop svg {
+      width: 49%;
+      transform: translateY(2%);
+    }
+    .building {
+      position: absolute;
+      bottom: 3%;
+      font-weight: 700;
+      font-size: clamp(10px, 1.4vw, 13px);
+      line-height: 1.2;
+    }
+    .cell.prop {
+      cursor: help;
+    }
+    .cell.prop:hover {
+      box-shadow: inset 0 0 0 2px #146558;
+    }
+    .cell.prop .building {
+      pointer-events: none;
+    }
+    .cell.open {
+      background-image: radial-gradient(#56758338 1px, transparent 1.4px);
+      background-size: 11px 11px;
+    }
+    @media (max-width: 500px) {
+      .building {
+        font-size: clamp(8px, 2.45vw, 12px);
+      }
+      .cell.top.prop svg {
+        width: 45%;
+      }
+      .room {
+        font-size: 9px;
+      }
+    }
+    @media (max-width: 850px) {
+      .hero .key {
+        display: block;
+        position: absolute;
+        right: 0;
+        top: 5px;
+        width: 64px;
+      }
+      .hero {
+        position: relative;
+      }
+      .hero h1 {
+        font-size: clamp(25px, 7.6vw, 36px);
+      }
+      .hero p {
+        margin-top: 15px;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+    }
+    @media (max-width: 355px) {
+      .hero .key {
+        width: 48px;
+      }
+      .hero h1 {
+        font-size: 24px;
+      }
+    }
+  nav{display:flex;gap:10px;margin-top:18px}select,input,textarea{font:inherit;border:1px solid #bccac1;background:#fffdf7;color:inherit;border-radius:12px;padding:10px;min-width:0;flex:1;width:100%}
+label{display:flex;align-items:center;gap:12px;margin:6px 0}label svg{width:40px}dialog{max-height:90dvh;overflow:auto}dialog details{margin-top:18px}summary{cursor:pointer} [role=alert]{color:#a63226}
+.key{text-align:center;font-size:clamp(40px,7vw,80px)}.emoji{font-size:clamp(24px,4vw,45px);pointer-events:none;line-height:1;transform:translateY(-12%)}.top .emoji{transform:none}.name{max-width:98%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.text,.suspects button{overflow-wrap:anywhere;min-width:0}
+@media(max-width:850px){.emoji{font-size:min(7vw,42px)}.building{font-size:min(2.15vw,12px)}}
+</style>
+  <header>
+    <div>
+      <div id="brand">
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          stroke="#f4c36e"
+          stroke-width="4"
+          stroke-linecap="round"
+        >
+          <circle cx="19" cy="19" r="14" />
+          <path d="M30 30l12 12" stroke-width="7" />
+          <path d="M12 18q1-6 7-7" stroke="white" stroke-width="3" /></svg
+        ><span>Misterios <em>del Castellano</em></span>
+      </div>
+      <button id="english" aria-pressed="false">ES + English</button>
+    </div>
+  </header>
+  <main>
+<nav><select id="cases" aria-label="Casos"></select><button id="players" class="secondary">Jugadores</button></nav>
+<div class="hero"><div><div class="eyebrow"></div><h1></h1><p></p></div><span class="key"></span></div>
+    <div id="selected"></div>
+    <div class="layout">
+      <section class="panel">
+        <div class="row">
+          <h2>la zona</h2>
+          <div class="tools">
+            <button id="undo" class="tool"><span>↶</span>Deshacer</button
+            ><button id="reset" class="tool"><span>⟳</span>Reiniciar</button>
+          </div>
+        </div>
+        <div id="map" aria-label="Plano de la zona"></div>
+        <p class="tips">
+          <b>Una persona por fila y por columna.</b> Para una pista sobre un objeto, hay
+          que estar a un paso del lugar ↑ ↓ ← →,
+          <b>sin cruzar una línea gruesa</b>. No valen las diagonales.<span
+            class="en"
+            >One person per row and column. For an object clue, stand one step from
+            the place in the same district. No diagonals or crossing thick
+            lines.</span
+          >
+        </p>
+        <details class="rules">
+          <summary>¿Cómo se juega? · How to play</summary>
+          <p>
+            Cada color es una zona. Las casillas con dibujos están ocupadas.
+            Lee las pistas. Toca una persona y luego una casilla libre, o
+            arrastra su retrato. Toca un retrato en el plano para quitarlo. El
+            rayado indica las casillas bloqueadas. «Al lado» significa una
+            casilla arriba, abajo, a la izquierda o a la derecha. Las líneas
+            gruesas separan las zonas. Puedes comparar las posiciones de dos
+            personas en zonas distintas. En el plano, el norte está arriba.
+            Cada persona ocupa una casilla distinta.
+          </p>
+          <p>
+            Each color is a district. Landmark squares are occupied. Read the
+            clues. Tap a person and then an empty square, or drag their
+            portrait. Tap a placed portrait to remove it. Stripes mark blocked
+            squares. Thick lines separate districts. Two people in different
+            districts can still compare their positions. North is up on the map.
+          </p>
+<p>Las pistas sobre objetos indican un solo paso dentro de la misma zona. Las comparaciones entre personas se refieren a filas, columnas o zonas, sin necesidad de caminar.</p><small id="source"></small>
+        </details>
+      </section>
+      <section class="panel">
+        <div class="row">
+          <h2>Las cinco pistas</h2>
+          <span class="count"></span>
+        </div>
+        <div class="clues"></div>
+        <p id="status" role="status"></p>
+        <div class="actions">
+          <button class="secondary" id="hint">Una pista</button
+          ><button class="primary" id="check">Comprobar</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog></dialog>
+  <script>
+    const $ = (s) => document.querySelector(s);
+const endpoint="https://piqrpkzahyjkoytdycdg.supabase.co",key="sb_publishable_o8s0h6t3P60zn5hLPrtL5Q_hIVrzv_x",offline={"scenes": [{"id": "city", "label": "Ciudad", "zones": ["Plaza", "Puerto", "Centro", "Parque"]}, {"id": "jungle", "label": "Selva", "zones": ["Río", "Cueva", "Valle", "Isla"]}, {"id": "hotel", "label": "Hotel", "zones": ["Patio", "Salón", "Hall", "Terraza"]}], "objects": [{"id": "city0", "scene": "city", "icon": "🥖", "es": "panadería", "en": "bakery"}, {"id": "city1", "scene": "city", "icon": "💊", "es": "farmacia", "en": "pharmacy"}, {"id": "city2", "scene": "city", "icon": "📚", "es": "biblioteca", "en": "library"}, {"id": "city3", "scene": "city", "icon": "🏦", "es": "banco", "en": "bank"}, {"id": "city4", "scene": "city", "icon": "🚉", "es": "estación", "en": "station"}, {"id": "city5", "scene": "city", "icon": "📮", "es": "buzón", "en": "mailbox"}, {"id": "city6", "scene": "city", "icon": "🎬", "es": "cine", "en": "cinema"}, {"id": "jungle0", "scene": "jungle", "icon": "🐒", "es": "mono", "en": "monkey"}, {"id": "jungle1", "scene": "jungle", "icon": "🦜", "es": "loro", "en": "parrot"}, {"id": "jungle2", "scene": "jungle", "icon": "🛶", "es": "canoa", "en": "canoe"}, {"id": "jungle3", "scene": "jungle", "icon": "⛺", "es": "tienda", "en": "tent"}, {"id": "jungle4", "scene": "jungle", "icon": "🐍", "es": "serpiente", "en": "snake"}, {"id": "jungle5", "scene": "jungle", "icon": "🍌", "es": "plátanos", "en": "bananas"}, {"id": "jungle6", "scene": "jungle", "icon": "🌴", "es": "palmera", "en": "palm tree"}, {"id": "hotel0", "scene": "hotel", "icon": "🛎️", "es": "recepción", "en": "front desk"}, {"id": "hotel1", "scene": "hotel", "icon": "🏊", "es": "piscina", "en": "pool"}, {"id": "hotel2", "scene": "hotel", "icon": "🛗", "es": "ascensor", "en": "elevator"}, {"id": "hotel3", "scene": "hotel", "icon": "🍽️", "es": "comedor", "en": "dining room"}, {"id": "hotel4", "scene": "hotel", "icon": "🧳", "es": "maleta", "en": "suitcase"}, {"id": "hotel5", "scene": "hotel", "icon": "🧺", "es": "cesto", "en": "basket"}, {"id": "hotel6", "scene": "hotel", "icon": "🛏️", "es": "cama", "en": "bed"}], "clues": [{"id": "city0", "kind": "near", "object_id": "city0", "es": "Quiero comprar pan.", "en": "I want to buy bread."}, {"id": "city1", "kind": "near", "object_id": "city1", "es": "Necesito comprar medicinas.", "en": "I need to buy medicine."}, {"id": "city2", "kind": "near", "object_id": "city2", "es": "Vengo a devolver un libro.", "en": "I came to return a book."}, {"id": "city3", "kind": "near", "object_id": "city3", "es": "Voy a sacar dinero de mi cuenta.", "en": "I’m withdrawing money from my account."}, {"id": "city4", "kind": "near", "object_id": "city4", "es": "No quiero perder el último tren.", "en": "I don’t want to miss the last train."}, {"id": "city5", "kind": "near", "object_id": "city5", "es": "Por fin voy a echar la carta.", "en": "I’m finally mailing the letter."}, {"id": "city6", "kind": "near", "object_id": "city6", "es": "Vine al estreno de una película.", "en": "I came for a film premiere."}, {"id": "jungle0", "kind": "near", "object_id": "jungle0", "es": "Veo un animal con manos y una cola larga.", "en": "I see an animal with hands and a long tail."}, {"id": "jungle1", "kind": "near", "object_id": "jungle1", "es": "Un pájaro repite mis palabras.", "en": "A bird repeats my words."}, {"id": "jungle2", "kind": "near", "object_id": "jungle2", "es": "Tengo el remo. ¡Al agua!", "en": "I have the paddle. Into the water!"}, {"id": "jungle3", "kind": "near", "object_id": "jungle3", "es": "Aquí duermo bajo un techo de lona.", "en": "I sleep under a canvas roof here."}, {"id": "jungle4", "kind": "near", "object_id": "jungle4", "es": "Veo un reptil sin patas.", "en": "I see a legless reptile."}, {"id": "jungle5", "kind": "near", "object_id": "jungle5", "es": "Voy a pelar una fruta amarilla.", "en": "I’m going to peel a yellow fruit."}, {"id": "jungle6", "kind": "near", "object_id": "jungle6", "es": "Busco cocos entre las hojas.", "en": "I’m looking for coconuts among the leaves."}, {"id": "hotel0", "kind": "near", "object_id": "hotel0", "es": "Quiero la llave de mi habitación.", "en": "I want my room key."}, {"id": "hotel1", "kind": "near", "object_id": "hotel1", "es": "Voy a nadar.", "en": "I’m going swimming."}, {"id": "hotel2", "kind": "near", "object_id": "hotel2", "es": "Pulso el botón para subir al quinto piso.", "en": "I press the button to go up to the fifth floor."}, {"id": "hotel3", "kind": "near", "object_id": "hotel3", "es": "Tengo mesa para cenar.", "en": "I have a table for dinner."}, {"id": "hotel4", "kind": "near", "object_id": "hotel4", "es": "Me cuesta cerrar el equipaje.", "en": "I’m struggling to close my luggage."}, {"id": "hotel5", "kind": "near", "object_id": "hotel5", "es": "Aquí dejo la ropa sucia para lavar.", "en": "I leave dirty clothes here for washing."}, {"id": "hotel6", "kind": "near", "object_id": "hotel6", "es": "Voy a cambiar las sábanas.", "en": "I’m going to change the sheets."}, {"id": "left", "kind": "left", "object_id": null, "es": "Estoy a la izquierda de @.", "en": "I’m to the left of @."}, {"id": "right", "kind": "right", "object_id": null, "es": "Estoy a la derecha de @.", "en": "I’m to the right of @."}, {"id": "up", "kind": "up", "object_id": null, "es": "Estoy más al norte que @.", "en": "I’m farther north than @."}, {"id": "down", "kind": "down", "object_id": null, "es": "Estoy más al sur que @.", "en": "I’m farther south than @."}, {"id": "same", "kind": "same", "object_id": null, "es": "Estoy en la misma zona que @.", "en": "I’m in the same zone as @."}, {"id": "diff", "kind": "diff", "object_id": null, "es": "Mi zona es distinta de la de @.", "en": "My zone is different from @’s."}, {"id": "edge", "kind": "edge", "object_id": null, "es": "Estoy en el borde del mapa.", "en": "I’m on the edge of the map."}, {"id": "inner", "kind": "inner", "object_id": null, "es": "No estoy en el borde del mapa.", "en": "I’m away from the edge of the map."}, {"id": "gap", "kind": "gap", "object_id": null, "es": "Entre mi fila y la de @ hay una sola fila.", "en": "Exactly one row separates my row from @’s."}, {"id": "step", "kind": "step", "object_id": null, "es": "Mi columna está justo a la derecha de la de @.", "en": "My column is immediately to the right of @’s."}, {"id": "west", "kind": "west", "object_id": null, "es": "Por mucho que avance hacia el este, aún sigo al oeste de @.", "en": "However far I travel east, I’m still west of @."}, {"id": "higher", "kind": "higher", "object_id": null, "es": "Si trazas una línea horizontal por la casilla de @, me verás por encima de ella.", "en": "Draw a horizontal line through @’s square. I’m above it."}, {"id": "lower", "kind": "lower", "object_id": null, "es": "De haber tomado como referencia la fila de @, habrías tenido que mirar más al sur para encontrarme.", "en": "Had you used @’s row as a reference, you would have had to look farther south to find me."}, {"id": "far", "kind": "far", "object_id": null, "es": "Por lo que a columnas se refiere, nos separan a @ y a mí al menos dos columnas intermedias.", "en": "At least two other columns lie between @’s column and mine."}, {"id": "apart", "kind": "apart", "object_id": null, "es": "Aunque se diría que comparto zona con @, nada más lejos de la realidad.", "en": "It may seem that @ and I share a zone, but we don’t."}, {"id": "east", "kind": "east", "object_id": null, "es": "No hay que ir tan al oeste como para llegar a la columna de @. La mía queda al este de la suya.", "en": "My column lies east of @’s."}, {"id": "middle", "kind": "middle", "object_id": null, "es": "Ni en la primera fila ni en la última me encontrarás.", "en": "You won’t find me in the first or last row."}], "puzzles": [{"id": 1, "scene": "city", "level": "A1", "icon": "🐕", "title": "El perro Paco", "layout": [2, 3, 2], "target": 1, "landmarks": {"city0": 8, "city1": 14, "city2": 10, "city3": 6, "city4": 21, "city5": 19, "city6": 20}, "bindings": [["city2", null], ["down", 2], ["left", 1], ["city3", null], ["left", 0]]}, {"id": 2, "scene": "hotel", "level": "A1", "icon": "🔑", "title": "La llave azul", "layout": [3, 2, 3], "target": 2, "landmarks": {"hotel0": 9, "hotel1": 1, "hotel2": 3, "hotel3": 23, "hotel4": 14, "hotel5": 22, "hotel6": 21}, "bindings": [["up", 3], ["hotel0", null], ["hotel1", null], ["left", 4], ["same", 1]]}, {"id": 3, "scene": "jungle", "level": "A2", "icon": "🎒", "title": "La mochila roja", "layout": [2, 2, 3], "target": 2, "landmarks": {"jungle0": 16, "jungle1": 6, "jungle2": 7, "jungle3": 19, "jungle4": 11, "jungle5": 15, "jungle6": 24}, "bindings": [["down", 2], ["up", 2], ["edge", null], ["jungle3", null], ["jungle2", null]]}, {"id": 4, "scene": "city", "level": "A2", "icon": "🚲", "title": "La bici perdida", "layout": [3, 3, 2], "target": 0, "landmarks": {"city0": 14, "city1": 1, "city2": 2, "city3": 24, "city4": 18, "city5": 3, "city6": 11}, "bindings": [["down", 1], ["inner", null], ["left", 1], ["city4", null], ["city0", null]]}, {"id": 5, "scene": "hotel", "level": "B1", "icon": "📷", "title": "Una cámara sin dueño", "layout": [2, 2, 2], "target": 2, "landmarks": {"hotel0": 0, "hotel1": 20, "hotel2": 13, "hotel3": 24, "hotel4": 19, "hotel5": 8, "hotel6": 23}, "bindings": [["hotel6", null], ["left", 3], ["hotel0", null], ["edge", null], ["step", 3]]}, {"id": 6, "scene": "jungle", "level": "B1", "icon": "🧭", "title": "La brújula del guía", "layout": [3, 3, 3], "target": 3, "landmarks": {"jungle0": 6, "jungle1": 4, "jungle2": 7, "jungle3": 12, "jungle4": 5, "jungle5": 18, "jungle6": 17}, "bindings": [["jungle4", null], ["gap", 3], ["left", 1], ["step", 4], ["jungle2", null]]}, {"id": 7, "scene": "city", "level": "B2", "icon": "🎻", "title": "El violín de medianoche", "layout": [2, 3, 3], "target": 1, "landmarks": {"city0": 10, "city1": 21, "city2": 19, "city3": 13, "city4": 6, "city5": 15, "city6": 8}, "bindings": [["higher", 2], ["inner", null], ["step", 1], ["city0", null], ["city4", null]]}, {"id": 8, "scene": "jungle", "level": "B2", "icon": "🗺️", "title": "El mapa del tesoro", "layout": [3, 2, 2], "target": 2, "landmarks": {"jungle0": 22, "jungle1": 0, "jungle2": 10, "jungle3": 2, "jungle4": 14, "jungle5": 5, "jungle6": 11}, "bindings": [["jungle3", null], ["gap", 3], ["jungle5", null], ["west", 4], ["up", 3]]}, {"id": 9, "scene": "hotel", "level": "C1", "icon": "💎", "title": "El diamante de la suite", "layout": [2, 4, 2], "target": 0, "landmarks": {"hotel0": 1, "hotel1": 4, "hotel2": 14, "hotel3": 21, "hotel4": 22, "hotel5": 12, "hotel6": 19}, "bindings": [["hotel5", null], ["east", 0], ["lower", 4], ["hotel1", null], ["apart", 2]]}, {"id": 10, "scene": "city", "level": "C2", "icon": "🕰️", "title": "El reloj del anticuario", "layout": [3, 3, 1], "target": 1, "landmarks": {"city0": 6, "city1": 7, "city2": 2, "city3": 8, "city4": 14, "city5": 24, "city6": 19}, "bindings": [["city6", null], ["step", 0], ["city1", null], ["lower", 0], ["right", 3]]}]};
+const defaults=['Lola','Nico','Sara','Hugo','Inés'], main=$('main'), template=main.innerHTML;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const valid=a=>Array.isArray(a)&&a.length===5&&a.every(x=>typeof x==='string'&&x.trim()&&x.length<=24)&&new Set(a.map(x=>x.trim().normalize().toLowerCase())).size===5;
+let names=defaults;
+try{let saved=JSON.parse(localStorage.misterioPlayers);if(valid(saved))names=saved}catch{}
+async function load(){
+let data=offline;
+try{
+const entries=await Promise.all(Object.keys(data).map(async k=>{
+const r=await fetch(endpoint+'/rest/v1/mystery_'+k+'?select=*&order=id',{headers:{apikey:key},signal:AbortSignal.timeout(4500)});
+if(!r.ok)throw Error();
+const rows=await r.json();if(!rows.length)throw Error();return [k,rows]
+}));
+data=Object.fromEntries(entries)
+}catch{}
+try{play(data,1)}catch(e){console.warn(e);play(offline,1)}
+}
+function play(data,id,state={}){
+main.innerHTML=template;
+const puzzle=data.puzzles.find(p=>p.id===id),scene=data.scenes.find(s=>s.id===puzzle.scene);
+const {layout:[h,t,u],target,landmarks,bindings}=puzzle,rooms=scene.zones,zone=rooms[target];
+const picker=$('#cases');
+for(const p of data.puzzles)picker.add(new Option(p.id+' · '+p.level+' · '+p.title,p.id));
+picker.value=id;picker.onchange=()=>play(data,+picker.value);
+$('#source').textContent=data===offline?'Copia local':'Supabase';
+$('.eyebrow').textContent='Caso '+id+' / '+data.puzzles.length+'　·　'+puzzle.level+'　·　'+scene.label;
+$('h1').textContent=puzzle.title;
+$('.hero .key').textContent=puzzle.icon;
+$('.panel h2').textContent=scene.label;
+const question='Solo hay una persona en la zona «'+zone+'». Tiene la pista final sobre «'+puzzle.title+'». ¿Quién es?',translation='Only one person is in the '+zone+' zone. They have the final clue about “'+puzzle.title+'”. Who is it?';
+$('.hero p').innerHTML=bilingual(question,translation);
+const props={},vocab={},art={};
+for(const [oid,x] of Object.entries(landmarks)){
+const o=data.objects.find(o=>o.id===oid);props[x]=o.es;vocab[o.es]=o.en;art[o.es]=o.icon
+}
+const defs=bindings.map(([k])=>data.clues.find(c=>c.id===k));
+const clues=defs.map((c,i)=>[c.es,c.en].map(s=>s.replace('@',()=>names[bindings[i][1]])));
+const hints=defs.map((c,i)=>{
+if(c.kind==='near'){const x=landmarks[c.object_id];return ['Busca «'+props[x]+'» en '+rooms[roomFor(x)]+'. Cuenta un paso sin cruzar la pared.','Find the '+vocab[props[x]]+' in '+rooms[roomFor(x)]+'. Move one step without crossing a wall.']}
+const dim=['same','diff','apart'].includes(c.kind)?['las zonas','zones']:['inner','edge'].includes(c.kind)?['el borde exterior','the outer edge']:['up','down','higher','lower','middle','gap'].includes(c.kind)?['las filas','rows']:['las columnas','columns'];
+return ['Mira '+dim[0]+'. '+clues[i][0],'Check '+dim[1]+'. '+clues[i][1]]
+});
+function roomFor(x){return x<5*h?Number(x%5>=t):2+Number(x%5>=u)}
+$('#players').onclick=()=>{
+dialog.innerHTML='<h2>Jugadores</h2><p>Usa cinco nombres distintos. Se guardan solo en este dispositivo.</p><form>'+names.map((_,i)=>'<label>'+portrait(i)+'<input required maxlength="24" aria-label="Jugador '+(i+1)+'"></label>').join('')+'<p role="alert"></p><div class="actions"><button type="button" class="secondary">Cancelar</button><button class="primary">Guardar</button></div></form><details><summary>Compartir por Zoom</summary><p>Guarda los nombres primero. Comparte este código en el chat para abrir el mismo caso con los mismos nombres. Cada persona juega por separado.</p><textarea aria-label="Código"></textarea><button class="secondary" id="import">Abrir código</button></details>';
+const inputs=[...dialog.querySelectorAll('input')];inputs.forEach((x,i)=>x.value=names[i]);
+const area=dialog.querySelector('textarea');area.value=JSON.stringify([id,...names]);area.onclick=()=>area.select();
+dialog.querySelector('.secondary').onclick=()=>dialog.close();
+function save(a,n,keep){
+if(!valid(a)||!data.puzzles.some(p=>p.id===n)){dialog.querySelector('[role=alert]').textContent='Revisa el caso y los cinco nombres.';return}
+names=a;try{localStorage.misterioPlayers=JSON.stringify(a)}catch{}
+dialog.close();play(data,n,keep?{pos,sel,historyMoves}:{})
+}
+dialog.querySelector('form').onsubmit=e=>{e.preventDefault();save(inputs.map(x=>x.value.trim()),id,true)};
+$('#import').onclick=()=>{try{const [n,...a]=JSON.parse(area.value);save(a,n,false)}catch{dialog.querySelector('[role=alert]').textContent='Código no válido.'}};
+dialog.showModal()
+}
+
+    function svg(s, cls = "") {
+      return (
+        '<svg class="' +
+        cls +
+        '" viewBox="0 0 80 80" stroke="#24363b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' +
+        s +
+        "</svg>"
+      );
+    }
+    let portraitCount = 0;
+    function portrait(i) {
+      const uid = ++portraitCount;
+      const bg = ["#f2be90", "#aed6d5", "#eec3c2", "#b8caec", "#d2c0df"][i],
+        skin = ["#ffce9d", "#c6895c", "#9e5b39", "#f5bd84", "#ffd2aa"][i],
+        hair = ["#813f30", "#302b2a", "#302326", "#644130", "#382b35"][i],
+        shirt = ["#228274", "#d88439", "#b94e53", "#365d90", "#9a5479"][i];
+      const styles = [
+        "M19 39Q11 7 39 6Q69 2 61 39Q49 33 45 21Q36 35 19 39",
+        "M19 37Q9 4 35 9Q61 -3 63 18L59 35L53 22Q34 28 24 23Z",
+        "M17 38Q4 29 15 21Q8 7 26 9Q35 -1 43 8Q60 1 61 14Q76 20 62 37Q56 30 52 24Q44 31 37 23Q25 30 23 23Z",
+        "M20 37Q10 13 25 11Q30 1 41 10Q63 2 60 25L58 34L52 21Q34 29 23 24Z",
+        "M18 39Q8 6 40 6Q72 5 62 39L54 28H48L44 18L42 28H23Z",
+      ];
+      return svg(
+        `<clipPath id="clip${uid}"><circle cx="40" cy="40" r="39"/></clipPath><g clip-path="url(#clip${uid})" stroke-width="2"><path fill="${bg}" stroke="none" d="M0 0h80v80H0z"/>${i === 0 || i === 4 ? '<rect x="14" y="15" width="52" height="54" rx="21" fill="' + hair + '"/>' : ""}<path d="M9 85Q10 60 40 60Q70 60 71 85" fill="${shirt}"/><rect x="33" y="50" width="14" height="17" rx="6" fill="${skin}"/><g fill="${skin}"><circle cx="20" cy="40" r="6"/><circle cx="60" cy="40" r="6"/><rect x="19" y="12" width="42" height="48" rx="20"/></g><path d="${styles[i]}" fill="${hair}"/><path d="M31 37v2m18-2v2" stroke-width="3.6"/><path d="M39 40l-2 4h4m-6 5q5 4 10 0" fill="none"/>${i === 1 || i === 4 ? '<g fill="none"><circle cx="30" cy="38" r="8"/><circle cx="50" cy="38" r="8"/><path d="M38 37h4"/></g>' : ""}${i === 3 ? '<path fill="#644130" d="M40 46Q34 41 28 50Q33 54 40 49Q47 54 52 50Q46 41 40 46"/>' : ""}${i === 2 ? '<path d="M18 44v7m44-7v7" stroke="#f8d155" stroke-width="5"/>' : ""}</g>`,
+        "portrait",
+      );
+    }
+    const row = (x) => Math.floor(x / 5),
+      col = (x) => x % 5,
+room=roomFor;
+    const beside = (x, y) =>
+      room(x) === room(y) &&
+      Math.abs(row(x) - row(y)) + Math.abs(col(x) - col(y)) === 1;
+function rules(p){return defs.map((q,i)=>{
+const x=p[i],y=p[bindings[i][1]],a=col(x),b=col(y),d=row(x),e=row(y),edge=[a,d].some(n=>n===0||n===4);
+return {near:beside(x,landmarks[q.object_id]),left:a<b,right:a>b,up:d<e,down:d>e,same:room(x)===room(y),diff:room(x)!==room(y),edge,inner:!edge,gap:Math.abs(d-e)===2,step:a===b+1,west:a<b,higher:d<e,lower:d>e,far:Math.abs(a-b)>=3,apart:room(x)!==room(y),east:a>b,middle:d>0&&d<4}[q.kind]
+})}
+
+    const free = Array.from({ length: 25 }, (_, i) => i).filter(
+      (i) => !props[i],
+    );
+    const conflict = (a, b) => row(a) === row(b) || col(a) === col(b);
+    const solutions = [];
+    function search(p = []) {
+      if (p.length === 5) {
+        if (
+          rules(p).every(Boolean) &&
+          p.filter((x) => room(x) === target).length === 1
+        )
+          solutions.push(p);
+        return;
+      }
+      for (const x of free)
+        if (!p.some((y) => conflict(x, y))) search([...p, x]);
+    }
+    search();
+    if (solutions.length !== 1)
+      throw Error("El caso necesita una solución única");
+    const answer = solutions[0],
+      suspect = answer.findIndex((x) => room(x) === target);
+    let pos = names.map(() => -1),
+sel = state.sel??null,historyMoves=state.historyMoves||[], drag=null,
+      ignore = false;
+    const map = $("#map"),
+      dialog = $("dialog");
+    function bilingual(es, en) {
+return esc(es)+'<span class="en">'+esc(en)+'</span>';
+    }
+    function status(es, en, err = false) {
+      delete $("#status").dataset.hint;
+      $("#status").innerHTML = bilingual(es, en);
+      $("#status").className = err ? "error" : "";
+      $("#selected").textContent =
+        sel === null ? "" : names[sel] + " · " + clues[sel][0];
+    }
+    function intro() {
+      status(
+        "Elige a una persona y toca una casilla libre.",
+        "Choose a person and tap an empty square.",
+      );
+    }
+    const board = [];
+    for (let x = 0; x < 25; x++) {
+      const b = document.createElement("button");
+      board.push(b);
+      map.append(b);
+      b.dataset.room = room(x);
+b.dataset.x=x;
+if(row(x)===h)b.style.borderTop='4px solid var(--ink)';
+if(col(x)===(row(x)<h?t:u))b.style.borderLeft='4px solid var(--ink)';
+      b.onclick = () => place(x);
+    }
+    for (const [i, [x, y, w]] of [
+[0,0,t],[t,0,5-t],[0,h,u],[u,h,5-u]
+    ].entries()) {
+      const b = document.createElement("span");
+      b.className = "room";
+      b.textContent = rooms[i];
+      b.style.cssText =
+        "left:" +
+        x * 20 +
+        "%;top:" +
+        (y * 20 + 1.1) +
+        "%;width:" +
+        w * 20 +
+        "%";
+      map.append(b);
+    }
+    const cards = names.map((name, i) => {
+      const b = document.createElement("button");
+      b.className = "person";
+      b.innerHTML =
+        portrait(i) +
+        '<span class="text"><b>' +
+        esc(name) +
+        "</b>" +
+        bilingual(...clues[i]) +
+        '</span><span aria-hidden="true" class="mark"></span>';
+      $(".clues").append(b);
+      b.onclick = (e) => {
+        if (ignore && e.detail) {
+          ignore = false;
+          return;
+        }
+        sel = sel === i ? null : i;
+        render();
+        if (sel === null) intro();
+        else {
+          status(name + " · " + clues[i][0], clues[i][1]);
+          if (innerWidth <= 850 && map.getBoundingClientRect().top < 0)
+            map.scrollIntoView({ block: "center" });
+        }
+      };
+      b.onpointerdown = (e) => {
+        ignore = false;
+        if (
+          !e.isPrimary ||
+          e.button !== 0 ||
+          (e.pointerType === "touch" && !e.target.closest("svg"))
+        )
+          return;
+        drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+        b.setPointerCapture(e.pointerId);
+      };
+      b.onpointermove = (e) => {
+        if (!drag || drag.id !== e.pointerId) return;
+        if (!drag.ghost) {
+          if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) return;
+          ignore = true;
+          sel = i;
+          render();
+          drag.ghost = document.createElement("div");
+          drag.ghost.className = "ghost";
+          drag.ghost.innerHTML = portrait(i);
+          document.body.append(drag.ghost);
+        }
+        drag.ghost.style.left = e.clientX + "px";
+        drag.ghost.style.top = e.clientY + "px";
+        drag.target?.classList.remove("over");
+        drag.target = document
+          .elementFromPoint(e.clientX, e.clientY)
+          ?.closest(".cell.open");
+        drag.target?.classList.add("over");
+      };
+      b.onpointerup =
+        b.onpointercancel =
+        b.onlostpointercapture =
+          (e) => {
+            if (!drag || drag.id !== e.pointerId) return;
+            const t = drag.target;
+            drag.ghost?.remove();
+            t?.classList.remove("over");
+            drag = null;
+            if (t && e.type === "pointerup") place(+t.dataset.x);
+          };
+      return b;
+    });
+    function blocked(x) {
+      return pos.some((v, i) => v >= 0 && i !== sel && conflict(v, x));
+    }
+    function render() {
+      const n = pos.filter((x) => x >= 0).length;
+      $(".count").textContent = n + " / 5";
+      $("#check").textContent = n === 5 ? "Resolver el caso" : "Comprobar";
+      $("#undo").disabled = !historyMoves.length;
+      $("#reset").disabled = !n && sel === null;
+      cards.forEach((b, i) => {
+        b.setAttribute("aria-pressed", String(sel === i));
+        b.classList.toggle("used", pos[i] >= 0);
+        b.querySelector(".mark").textContent =
+          pos[i] >= 0 ? "✓" : sel === i ? "●" : "⠿";
+      });
+      board.forEach((b, x) => {
+        const i = pos.indexOf(x);
+        b.className =
+          "cell " +
+          (row(x) === 0 || row(x) === h ? "top " : "") +
+          (props[x]
+            ? "prop"
+            : i >= 0
+              ? sel === i
+                ? "picked"
+                : "taken"
+              : blocked(x)
+                ? "blocked"
+                : "open");
+        b.innerHTML = props[x]
+?'<span class="emoji">'+esc(art[props[x]])+'</span>'+
+            '<span class="building">' +
+esc(props[x])+
+            "</span>"
+          : i >= 0
+            ? portrait(i) + '<span class="name">' + esc(names[i]) + "</span>"
+            : "";
+        b.setAttribute(
+          "aria-label",
+          rooms[room(x)] +
+            ", fila " +
+            (row(x) + 1) +
+            ", columna " +
+            (col(x) + 1) +
+            ", " +
+            (props[x] || names[i] || (blocked(x) ? "bloqueada" : "libre")),
+        );
+      });
+    }
+    function place(x) {
+      if (props[x])
+        return status(
+          "Lugar ocupado · " + props[x] + ". Busca otra casilla.",
+          "" + vocab[props[x]] + " · This square is occupied.",
+          true,
+        );
+      const i = pos.indexOf(x);
+      if (i >= 0 && (sel === null || sel === i)) {
+        historyMoves.push(pos.slice());
+        pos[i] = -1;
+        sel = null;
+        render();
+        intro();
+        return;
+      }
+      if (sel === null)
+        return status(
+          "Primero elige a una persona.",
+          "Choose someone first.",
+          true,
+        );
+      if (blocked(x))
+        return status(
+          "Ya hay alguien en esa fila o columna.",
+          "There’s already someone in that row or column.",
+          true,
+        );
+      historyMoves.push(pos.slice());
+      const who = names[sel];
+      pos[sel] = x;
+      sel = null;
+      render();
+      if (pos.every((v) => v >= 0))
+        status(
+          "¡Ya están todos! Pulsa «Resolver el caso».",
+          "Everyone is on the map! Tap “Resolver el caso”.",
+        );
+      else
+        status(
+          who + " · " + rooms[room(x)] + ". Elige a otra persona.",
+          who + " placed. Choose someone else.",
+        );
+    }
+    $("#english").onclick = () =>
+      $("#english").setAttribute(
+        "aria-pressed",
+        String(document.body.classList.toggle("bilingual")),
+      );
+    $("#undo").onclick = () => {
+      if (historyMoves.length) {
+        pos = historyMoves.pop();
+        sel = null;
+        render();
+        intro();
+      }
+    };
+    $("#reset").onclick = () => {
+      historyMoves.push(pos.slice());
+      pos.fill(-1);
+      sel = null;
+      render();
+      intro();
+    };
+
+    function check(hint = false) {
+      const wrong = pos.findIndex((x, i) => x >= 0 && x !== answer[i]);
+      if (wrong !== -1) {
+        sel = wrong;
+        render();
+        return status(
+          "Revisa la posición de " + names[wrong] + ". " + hints[wrong][0],
+          "Check " + names[wrong] + "’s position. " + hints[wrong][1],
+          true,
+        );
+      }
+      if (pos.every((v) => v >= 0)) return accuse();
+      if (!hint) {
+        status(
+          "¡Bien! Las posiciones actuales son correctas.",
+          "Good! The current positions are correct.",
+        );
+        return;
+      }
+      const i = pos[1] === -1 ? 1 : pos.indexOf(-1);
+      const repeat = sel === i && $("#status").dataset.hint === String(i);
+      sel = i;
+      render();
+      const x = answer[i];
+      status(
+        ...(repeat
+          ? [
+              names[i] +
+                " está en la fila " +
+                (row(x) + 1) +
+                ", columna " +
+                (col(x) + 1) +
+                ".",
+              names[i] +
+                " is in row " +
+                (row(x) + 1) +
+                ", column " +
+                (col(x) + 1) +
+                ".",
+            ]
+          : hints[i]),
+      );
+      $("#status").dataset.hint = String(i);
+    }
+    $("#hint").onclick = () => check(true);
+    $("#check").onclick = () => check();
+    function accuse() {
+      sel = null;
+      render();
+      dialog.innerHTML =
+'<h2>¿Quién tiene la pista final?</h2><p>'+bilingual(question,translation)+
+        '</p><div class="suspects"></div><p role="status"></p><button class="secondary">Ver el plano</button>';
+      dialog.querySelector(".secondary").onclick = () => dialog.close();
+      names.forEach((name, i) => {
+        const b = document.createElement("button");
+        b.innerHTML = portrait(i) + esc(name);
+        $(".suspects").append(b);
+        b.onclick = () => {
+          if (i !== suspect) {
+            dialog.querySelector("[role=status]").innerHTML = bilingual(
+              name +
+                " está en " +
+rooms[room(pos[i])]+
+                ". Prueba otra vez.",
+              "Check the target zone and try again.",
+            );
+            return;
+          }
+          dialog.innerHTML =
+            $(".hero .key").outerHTML +
+            "<h2>¡Caso resuelto!</h2><p>" +
+            bilingual(
+name+' tiene la pista final en '+zone+'.',name+' has the final clue in '+zone+'.'
+            ) +
+            '</p><div class="actions"><button class="secondary">Ver plano</button><button class="primary">Jugar otra vez</button></div>';
+          dialog.querySelector(".secondary").onclick = () => dialog.close();
+          dialog.querySelector(".primary").onclick = () => {
+            dialog.close();
+            historyMoves = [];
+            pos.fill(-1);
+            sel = null;
+            render();
+            intro();
+          };
+          status(
+            "¡Caso resuelto! " + name + " tiene la pista final.",
+            "Case solved! " + name + " has the final clue.",
+          );
+        };
+      });
+      dialog.showModal();
+    }
+if(state.pos)pos=state.pos;
+render();if(sel===null)intro();else status(names[sel]+' · '+clues[sel][0],clues[sel][1]);
+}
+load();
+  </script>
+</html>
