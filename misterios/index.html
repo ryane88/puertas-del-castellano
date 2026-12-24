@@ -642,6 +642,21 @@ label{display:flex;align-items:center;gap:12px;margin:6px 0}label svg{width:40px
 #map.moving .cell.open:before{border-color:#167966;background:#ffffff62}
 #map.moving .cell.open.over:before{border:3px solid #106450;background:#fff7a4}
 #map.moving .cell.picked>*{opacity:.38}
+
+.clue-line {position:relative;display:grid;min-width:0}
+.clue-line .person {padding-right:51px;min-height:60px}
+.clue-line .mark {position:absolute;top:3px;right:5px;font-size:14px;line-height:1}
+.clue-line .person:not(.used):not([aria-pressed=true]) .mark {visibility:hidden}
+.listen {position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;border:0;border-radius:50%;background:#e1f1eb;color:#135a50;width:40px;height:40px;padding:0}
+.listen:hover,.listen[aria-pressed=true]{color:white;background:#146558}
+.listen svg{width:21px;height:21px;fill:currentColor}
+.listen .stop-icon,.listen[aria-pressed=true] .play-icon{display:none}
+.listen[aria-pressed=true] .stop-icon{display:block}
+.audio-tools{display:flex;align-items:center;gap:8px}
+#speed{padding:5px 9px;background:#fffefa;color:#165c51;border:1px solid #afcac1;border-radius:16px;font-size:13px;font-weight:700}
+#audio-note{font-size:14px;color:#8b3923}
+#audio-note:empty{display:none}
+@media(max-width:360px){.audio-tools{gap:3px}#speed{padding:5px}.clue-line .person{padding-left:5px;gap:5px}}
 </style>
   <header>
     <div>
@@ -704,15 +719,15 @@ label{display:flex;align-items:center;gap:12px;margin:6px 0}label svg{width:40px
             squares. Thick lines separate districts. Two people in different
             districts can still compare their positions. North is up on the map.
           </p>
-<p>Las pistas sobre objetos indican un solo paso dentro de la misma zona. Las comparaciones entre personas se refieren a filas, columnas o zonas, sin necesidad de caminar.</p><small id="source"></small>
+<p>Las pistas sobre objetos indican un solo paso dentro de la misma zona. Las comparaciones entre personas se refieren a filas, columnas o zonas, sin necesidad de caminar.</p><p>Pulsa ▶ para escuchar la pista en español. Cambia de 1× a 0,75× para escuchar más despacio. La voz depende del dispositivo.</p><p>Press play to hear the Spanish clue. Tap 1× to slow it down. The voice depends on your device.</p><small id="source"></small>
         </details>
       </section>
       <section class="panel">
         <div class="row">
           <h2>Las cinco pistas</h2>
-          <span class="count"></span>
+          <div class="audio-tools"><button id="speed" title="Velocidad de lectura">1×</button><span class="count"></span></div>
         </div>
-        <div class="clues"></div>
+        <p id="audio-note" role="status"></p><div class="clues"></div>
         <p id="status" role="status"></p>
         <div class="actions">
           <button class="secondary" id="hint">Una pista</button
@@ -729,6 +744,62 @@ const defaults=['Lola','Nico','Sara','Hugo','Inés'], main=$('main'), template=m
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const valid=a=>Array.isArray(a)&&a.length===5&&a.every(x=>typeof x==='string'&&x.trim()&&x.length<=24)&&new Set(a.map(x=>x.trim().normalize().toLowerCase())).size===5;
 let names=defaults;
+const synth=window.speechSynthesis;
+let reading=null,rate=1;
+function stopReading(){
+  if(!reading)return;
+  const old=reading;
+  reading=null;
+  old.reset();
+  synth.cancel();
+}
+window.addEventListener('pagehide',stopReading);
+function addAudio(card,name,text){
+  const line=document.createElement('div'),button=document.createElement('button');
+  line.className='clue-line';
+  button.className='listen';
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path class="play-icon" d="M6 4 Q6 2 8 3 L21 11 Q22.5 12 21 13 L8 21 Q6 22 6 20Z"/><rect class="stop-icon" x="5" y="5" width="14" height="14" rx="2"/></svg>';
+  line.append(card,button);
+  $('.clues').append(line);
+  function mark(playing){
+    button.setAttribute('aria-pressed',String(playing));
+    button.title=(playing?'Detener':'Escuchar')+' la pista de '+name;
+    button.setAttribute('aria-label',button.title);
+  }
+  mark(false);
+  button.onclick=()=>{
+    const same=reading?.button===button;
+    stopReading();
+    const note=$('#audio-note');
+    note.textContent='';
+    if(same)return;
+    const fail=()=>{note.textContent='No se pudo leer la pista. Comprueba que tu dispositivo tenga una voz en español.'};
+    if(!synth||!window.SpeechSynthesisUtterance)return fail();
+    try{
+      const voices=synth.getVoices();
+      const spanish=voices.filter(v=>/^es([-_]|$)/i.test(v.lang));
+      const voice=spanish.find(v=>v.default)||spanish.find(v=>v.localService)||spanish[0];
+      if(voices.length&&!voice)return fail();
+      const speech=new SpeechSynthesisUtterance(text);
+      speech.lang=voice?.lang||'es-ES';
+      if(voice)speech.voice=voice;
+      speech.rate=rate;
+      const timer=setTimeout(()=>{if(reading?.speech===speech){stopReading();fail()}},45000);
+      const reset=()=>{clearTimeout(timer);mark(false)};
+      reading={speech,button,reset};
+      speech.onend=speech.onerror=e=>{
+        if(reading?.speech!==speech)return;
+        reading=null;
+        reset();
+        if(e.type==='error'&&!['canceled','interrupted'].includes(e.error))fail();
+      };
+      mark(true);
+      if(synth.paused)synth.resume();
+      synth.speak(speech);
+    }catch{stopReading();fail()}
+  };
+}
+
 try{let saved=JSON.parse(localStorage.misterioPlayers);if(valid(saved))names=saved}catch{}
 const remoteIds=new Set();
 async function load(){
@@ -749,7 +820,21 @@ const requested=Number(new URLSearchParams(location.search).get('caso'));
 try{play(data,data.puzzles.some(p=>p.id===requested)?requested:1)}catch(e){console.warn(e);play(offline,1)}
 }
 function play(data,id,state={}){
+stopReading();
 main.innerHTML=template;
+const speed=$('#speed');
+function showRate(){
+ speed.textContent=rate===1?'1×':'0,75×';
+ speed.setAttribute('aria-label',rate===1?'Velocidad normal. Cambiar a lenta':'Velocidad lenta. Cambiar a normal');
+}
+showRate();
+speed.onclick=()=>{
+ rate=rate===1?0.75:1;
+ showRate();
+ const active=reading?.button;
+ if(active){stopReading();active.click()}
+};
+
 const puzzle=data.puzzles.find(p=>p.id===id),scene=data.scenes.find(s=>s.id===puzzle.scene);
 const {layout:[h,t,u],target,landmarks,bindings}=puzzle,rooms=scene.zones,zone=rooms[target];
 const backup=offline.puzzles.find(p=>p.id===id);
@@ -789,7 +874,7 @@ const dim=['same','diff','apart'].includes(c.kind)?['las zonas','zones']:['inner
 return ['Mira '+dim[0]+'. '+clues[i][0],'Check '+dim[1]+'. '+clues[i][1]]
 });
 function roomFor(x){return x<5*h?Number(x%5>=t):2+Number(x%5>=u)}
-$('#players').onclick=()=>{
+$('#players').onclick=()=>{stopReading();
 dialog.innerHTML='<h2>Jugadores</h2><p>Usa cinco nombres distintos. Se guardan solo en este dispositivo.</p><form>'+names.map((_,i)=>'<label>'+portrait(i)+'<input required maxlength="24" aria-label="Jugador '+(i+1)+'"></label>').join('')+'<p role="alert"></p><div class="actions"><button type="button" class="secondary">Cancelar</button><button class="primary">Guardar</button></div></form><details><summary>Compartir por Zoom</summary><p>Guarda los nombres primero. Comparte este código en el chat para abrir el mismo caso con los mismos nombres. Cada persona juega por separado.</p><textarea aria-label="Código"></textarea><button class="secondary" id="import">Abrir código</button></details>';
 const inputs=[...dialog.querySelectorAll('input')];inputs.forEach((x,i)=>x.value=names[i]);
 const area=dialog.querySelector('textarea');area.value=JSON.stringify([id,...names]);area.onclick=()=>area.select();
@@ -927,7 +1012,7 @@ if(col(x)===(row(x)<h?t:u))b.style.borderLeft='4px solid var(--ink)';
         "</b>" +
         bilingual(...clues[i]) +
         '</span><span aria-hidden="true" class="mark"></span>';
-      $(".clues").append(b);
+      addAudio(b,name,clues[i][0]);
       b.onclick = (e) => {
         if (ignore && e.detail) {
           ignore = false;
@@ -1157,7 +1242,7 @@ esc(props[x])+
     }
     $("#hint").onclick = () => check(true);
     $("#check").onclick = () => check();
-    function accuse() {
+    function accuse() {stopReading();
       sel = null;
       render();
       dialog.innerHTML =
