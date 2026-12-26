@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puerta disponible Ya · PDY</title><link rel="stylesheet" href="style.css">
+<header><b>♜　Puerta disponible Ya</b><small id="source">Edición local</small>
+<select id="book" aria-label="Aventura"></select><button id="add">＋ Aventura</button><button id="backup">Copia JSON</button><button id="restore">Restaurar</button><input hidden id="file" type="file" accept=".json"></header>
+<div role="alert" id="error"></div>
+<nav><a href="#sheet">Ficha</a><a href="#journal">Diario</a><a href="#oracle">Oráculos</a></nav>
+<main>
+<section id="sheet"><small>I　/　PROTAGONISTA</small><h2>Ficha de viaje</h2>
+<div id="stats"></div><div id="fields"></div>
+<details><summary>Cómo usar las etiquetas</summary>Elige dos habilidades, una debilidad y dos objetos. Anota condiciones y vínculos al jugar. Solo cuentan las etiquetas relevantes. Las favorables y desfavorables se anulan entre sí y nunca se acumulan. Sin la formación necesaria puede haber desventaja.</details>
+</section>
+<section id="journal"><small>II　/　CRÓNICA</small><input id="title" aria-label="Título de la aventura" maxlength="90">
+<details><summary>Premisa de la aventura</summary>Empieza en plena acción o combina seis pistas. Tú decides qué significan.
+<button id="premise">Tirar 6 dados</button><textarea id="setup" aria-label="Premisa" rows="6"></textarea></details>
+<div id="log"></div>
+<div id="editor"><small>Editar el texto no revierte las tiradas.</small><div class="row"><button id="scene">S · Escena</button><button id="act">@ Acción</button><button id="ask">? Pregunta</button></div>
+<textarea rows="4" id="draft" aria-label="Entrada" placeholder="¿Qué ocurre en esta escena?"></textarea>
+<div class="row"><button class="primary" id="save">Anotar</button><button hidden id="cancel">Cancelar</button><button id="txt">Exportar TXT</button></div></div>
+<small id="status" role="status"></small></section>
+<section id="oracle"><small>III　/　CONSULTA</small>
+<div class="row"><button id="dice">⚄ Dados</button><button id="words">✧ Palabras</button></div><div id="hint"></div>
+<div id="rollbox"><small>Ventaja · dos dados de oportunidad. Desventaja · dos de riesgo. Conserva el mayor de cada tipo.</small><div class="row"><select id="odds" aria-label="Probabilidad"><option value="-1">Desventaja</option><option value="0" selected>Neutral</option><option value="1">Ventaja</option></select><button id="roll" class="primary">Tirar y anotar</button></div>
+<output id="result"></output>
+<button id="fight"></button><details><summary>Conflictos y giros</summary>Resuelve el conflicto con una tirada o encadena preguntas sobre acciones clave sin gastar suerte. Para desgaste, inicia un conflicto con un rival o grupo. Pregunta desde tu perspectiva. Un sí resta suerte rival y un no resta la tuya. «Pero» resta 1, una respuesta simple 2 e «y» 3. Al llegar a cero hay derrota. La retirada tiene un coste narrativo. Ambos recuperan 6 al terminar.
+<p>Fuera del desgaste, cada empate suma un punto. Al tercero, interpreta el giro según la tensión acumulada.</p></details></div>
+<h2 id="gridTitle">Oráculo de palabras</h2>
+<div class="row"><select id="theme" aria-label="Tema"></select><button id="renew">Nueva tabla</button></div>
+<button id="suggest"></button>
+<small>Conceptos a la izquierda · Descripciones a la derecha</small><div id="grid"></div>
+<div id="meaning" aria-live="polite"></div>
+<button class="primary" id="inspire">✧ Inspiración</button> <small>Combina dos pistas a tu manera.</small>
+<details><summary id="savedTitle"></summary><div id="saved"></div></details>
+</section></main>
+<footer>PDY · Adaptación al español de <a href="https://lonersrd.zotiquestgames.com/core/loner-4e.html">Loner 4e</a> © 2026 y <a href="https://lonelog.org/">Lonelog</a> de Roberto Bisceglie. Tablas traducidas y diario simplificado bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Vocabulario propio, niveles orientativos.</footer>
+<script src="data.js"></script><script src="rules.js"></script><script src="app.js"></script></html>

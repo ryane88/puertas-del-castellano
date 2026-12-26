@@ -181,6 +181,7 @@ Puertas del Castellano - Palabras V2
       <span hidden><kbd>R</kbd> <span id="shortcut-R">Puerta de los Roles</span></span>
       <span><kbd>T</kbd> <span id="shortcut-T">Posada de los Cuentos</span></span>
       <span hidden><kbd>X</kbd> <span id="shortcut-X">¿Puedes Descubrir la X?</span></span>
+      <span hidden><kbd>Y</kbd> <span id="shortcut-Y">Puerta disponible Ya</span></span>
       <span><kbd>←</kbd><kbd>→</kbd> Recorrer el muro</span>
     </div>
     <p class="prototype-note" id="data-status" role="status">

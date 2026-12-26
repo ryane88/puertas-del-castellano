@@ -1,0 +1,72 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs'),http=require('http')
+const data=JSON.parse(fs.readFileSync('pdy/data.js','utf8').slice(11,-2))
+const server=http.createServer((req,res)=>{
+ if(req.url==="/index.html")return res.writeHead(200,{"Content-Type":"text/html"}).end(fs.readFileSync(process.env.PDY_CASTLE||"index.html"))
+ const path=req.url==='/pdy/'?'/pdy/index.html':req.url
+ if(!/^\/pdy\/[a-z]+\.(js|css|html)$/.test(path))return res.writeHead(404).end()
+ res.setHeader('Content-Type',path.endsWith('js')?'application/javascript':path.endsWith('css')?'text/css':'text/html')
+ res.end(fs.readFileSync('.'+path))
+})
+server.listen(0,'127.0.0.1',async()=>{
+ let b
+ try{
+ b=await chromium.launch({channel:'chrome'})
+ const p=await b.newPage(),errors=[]
+ p.setDefaultTimeout(4000)
+ p.on('pageerror',e=>{console.log(e);errors.push(e)})
+ await p.route('**/rest/v1/pdy_*',route=>{
+ const u=new URL(route.request().url()),k=u.pathname.split('pdy_')[1],start=Number(u.searchParams.get('offset'))
+ return route.fulfill({json:data[k].slice(start,start+500)})
+ })
+ const home='http://127.0.0.1:'+server.address().port+'/index.html'
+ await p.route('**/rest/v1/castle_doors*',route=>route.fulfill({json:[{position:26,badge:'PDY',name:'Puerta disponible Ya',destination_passage:'PDY',testing:true,published:false,initial_door:false}]}))
+ await p.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:')||route.request().url().includes('/rest/v1/')?route.fallback():route.abort())
+ await p.goto(home)
+ await p.waitForSelector('#shortcut-Y',{state:'attached'})
+ await p.waitForFunction(()=>document.querySelector('#data-status')?.textContent.includes('registro'))
+ await p.keyboard.press('y')
+ await p.click('#enter-door')
+ await p.frameLocator('iframe[title="Diario de aventuras"]').locator('#draft').waitFor()
+ await p.click('.castle-return a')
+ await p.waitForSelector('#castle-wall')
+ console.log('Door OK')
+ await p.goto('http://127.0.0.1:'+server.address().port+'/pdy/')
+ await p.waitForFunction(()=>document.querySelector('#source').textContent.includes('actualizado'))
+ const click=s=>p.click('#'+s),line=async s=>{await p.fill('#draft',s);await click('save')}
+ await p.fill('#fields input:nth-of-type(1) >> nth=1','Guerrera errante')
+ await line('S1 — El castillo');await line('@ Bajo las escaleras.')
+ assert.equal(await p.locator('.die').count(),0)
+ await line('? ¿Escucho algún ruido?');await click('roll')
+ assert.equal(await p.inputValue('#theme'),'Sonidos')
+ await click('inspire');assert.equal(await p.locator('.mark').count(),2)
+ await p.locator('#meaning button').first().click()
+ const table=await p.innerText('#grid')
+ await line('Escucho un grito continuo.')
+ await line('? ¿Quién construyó el castillo?')
+ assert(!await p.isVisible('#roll'))
+ assert.equal(await p.innerText('#grid'),table)
+ await click('suggest');assert.equal(await p.inputValue('#theme'),'Historia')
+ await line('Este castillo fue construido en secreto por la Hermandad de los Lobos.')
+ await line('? ¿Hay una trampa?');await p.selectOption('#odds','1');await click('roll')
+ await line('Marco el lugar y regreso al pueblo.')
+ await p.locator('.entry').last().click();await p.fill('#draft','Regreso al pueblo.');await click('save')
+ assert.equal(await p.locator('.die').count(),2)
+ const exportFile=async id=>{const job=p.waitForEvent('download');await click(id);return fs.readFileSync(await (await job).path())}
+ assert((await exportFile('txt')).toString().includes('Regreso al pueblo.'))
+ const copy=await exportFile('backup');await click('add')
+ p.on('dialog',d=>d.accept())
+ await p.setInputFiles('#file',{name:'test.json',mimeType:'application/json',buffer:copy})
+ await p.waitForSelector('.die')
+ await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+ await p.context().setOffline(true);await p.unrouteAll();await p.reload()
+ await p.waitForSelector('.die')
+ assert((await p.innerText('#savedTitle')).includes('1'))
+ assert.equal(await p.innerText('#source'),'Contenido en caché')
+ await click('inspire')
+ for(const width of [1440,1100,768,390,320]){
+ await p.setViewportSize({width,height:800})
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),String(width))
+ }
+ assert.deepEqual(errors,[]);console.log('Castle journey OK')
+ }finally{if(b)await b.close();server.close()}
+})

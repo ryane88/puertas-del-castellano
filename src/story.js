@@ -528,7 +528,8 @@ $(document).on(":passagedisplay", (event) => {
         { key: "Q", badge: "PDQ", name: "Pruebas de Don Quijote", destination: "PruebasDonQuijote" },
         { key: "R", badge: "PDR", name: "Puerta de los Roles", destination: "PDR" },
         { key: "T", badge: "PDT", name: "Posada de los Cuentos", destination: "TavernRoom" },
-        { key: "X", badge: "PDX", name: "¿Puedes Descubrir la X?", destination: "PDX" }
+        { key: "X", badge: "PDX", name: "¿Puedes Descubrir la X?", destination: "PDX" },
+        { key: "Y", badge: "PDY", name: "Puerta disponible Ya", destination: "PDY" }
       ];
       const keyTargets = {};
       const placeholders = Array.from(alphabet, (_, index) => {

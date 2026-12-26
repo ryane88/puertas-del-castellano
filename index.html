@@ -6027,7 +6027,8 @@ $(document).on(":passagedisplay", (event) => {
         { key: "Q", badge: "PDQ", name: "Pruebas de Don Quijote", destination: "PruebasDonQuijote" },
         { key: "R", badge: "PDR", name: "Puerta de los Roles", destination: "PDR" },
         { key: "T", badge: "PDT", name: "Posada de los Cuentos", destination: "TavernRoom" },
-        { key: "X", badge: "PDX", name: "¿Puedes Descubrir la X?", destination: "PDX" }
+        { key: "X", badge: "PDX", name: "¿Puedes Descubrir la X?", destination: "PDX" },
+        { key: "Y", badge: "PDY", name: "Puerta disponible Ya", destination: "PDY" }
       ];
       const keyTargets = {};
       const placeholders = Array.from(alphabet, (_, index) => {
@@ -7290,6 +7291,7 @@ $(document).on(":passagedisplay", (event) => {
       &lt;span hidden&gt;&lt;kbd&gt;R&lt;/kbd&gt; &lt;span id=&quot;shortcut-R&quot;&gt;Puerta de los Roles&lt;/span&gt;&lt;/span&gt;
       &lt;span&gt;&lt;kbd&gt;T&lt;/kbd&gt; &lt;span id=&quot;shortcut-T&quot;&gt;Posada de los Cuentos&lt;/span&gt;&lt;/span&gt;
       &lt;span hidden&gt;&lt;kbd&gt;X&lt;/kbd&gt; &lt;span id=&quot;shortcut-X&quot;&gt;¿Puedes Descubrir la X?&lt;/span&gt;&lt;/span&gt;
+      &lt;span hidden&gt;&lt;kbd&gt;Y&lt;/kbd&gt; &lt;span id=&quot;shortcut-Y&quot;&gt;Puerta disponible Ya&lt;/span&gt;&lt;/span&gt;
       &lt;span&gt;&lt;kbd&gt;←&lt;/kbd&gt;&lt;kbd&gt;→&lt;/kbd&gt; Recorrer el muro&lt;/span&gt;
     &lt;/div&gt;
     &lt;p class=&quot;prototype-note&quot; id=&quot;data-status&quot; role=&quot;status&quot;&gt;
@@ -10514,6 +10516,11 @@ resultBox.text(&quot;Has llegado al Prompt &quot; + nextPrompt);
     &lt;/div&gt;
 &lt;/section&gt;
 &lt;&lt;castleDoorReturn&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="43" name="PDY" tags="" position="350,600" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;castleDoorTitle &quot;Puerta disponible Ya&quot;&gt;&gt;
+&lt;&lt;castleDoorReturn&gt;&gt;
+&lt;iframe title=&quot;Diario de aventuras&quot; src=&quot;pdy/index.html&quot; style=&quot;display:block;width:100%;height:80dvh;border:0;border-radius:12px;background:#f6f2e8&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;pdy/index.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Abrir en pantalla completa ↗&lt;/a&gt;&lt;/p&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */
